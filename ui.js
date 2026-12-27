@@ -196,7 +196,7 @@ $("history").onclick = () => dialog("История спринтов", "Закр
   board.history.forEach(h => {
     const block = el("details");
     block.append(el("summary", h.goal + " · " + h.percent + "%"),
-      el("p", "Завершён " + format(h.closed, true) + ". Готово " + h.done + " из " + h.total + " б."));
+      el("p", "Завершён " + format(h.closed, true) + " · Готово " + h.done + " из " + h.total + " б."));
     for (const t of h.tasks) block.append(el("p", "✓ " + t.title + " · " + t.points + " б."));
     $("fields").append(block);
   });
