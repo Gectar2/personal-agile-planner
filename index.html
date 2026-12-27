@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Свой темп · Персональный планировщик</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="planner.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+<header><nav>
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="#204b43"/>
+    <path d="M9 23v-5m8 5V10m8 13v-9" stroke="#dcf4ac" stroke-width="4" stroke-linecap="round"/>
+  </svg>Свой темп</div>
+  <button id="sample">Пример</button><button id="history">История</button>
+  <button id="new" class="primary">＋ Новая задача</button>
+</nav></header>
+<main>
+  <p id="warning" role="alert" hidden></p>
+  <section class="summary">
+    <div><small id="sprintNo"></small><h1 id="goal"></h1><div id="deadline"></div></div>
+    <div class="meter">
+      <div class="row"><strong id="percent"></strong><span id="counts"></span></div>
+      <progress id="ratio" max="100" aria-label="Готовность спринта"></progress>
+      <div id="capacity"></div>
+    </div>
+    <div class="actions"><button id="setup">Настроить</button><button id="finish">Завершить спринт</button></div>
+  </section>
+  <div class="tools"><h2>Доска задач</h2>
+    <input id="search" type="search" aria-label="Поиск по задачам" placeholder="Поиск по задачам">
+    <select id="filter" aria-label="Приоритет"><option value="">Все приоритеты</option></select>
+  </div>
+  <div id="board"></div>
+  <footer><span id="status" role="status"></span><button id="undo" hidden>Отменить действие</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+  <form id="form">
+    <div class="row"><h2 id="heading"></h2><button type="button" id="cancel" aria-label="Закрыть">✕</button></div>
+    <div id="fields"></div><p role="alert" id="error"></p>
+    <div class="row"><button id="remove" type="button">Удалить</button><button id="submit" class="primary">Сохранить</button></div>
+  </form>
+</dialog>
+</body></html>
